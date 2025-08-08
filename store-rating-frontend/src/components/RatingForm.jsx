@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import { api } from '../lib/api';
 
 function RatingForm({ storeId, user, onRatingSubmitted }) {
   const [rating, setRating] = useState(0);
@@ -7,9 +7,10 @@ function RatingForm({ storeId, user, onRatingSubmitted }) {
   useEffect(() => {
     const fetchUserRating = async () => {
       try {
-        const response = await axios.get(`/api/ratings/store/${storeId}`, {
+        const response = await api.get(`/api/ratings/store/${storeId}`, {
           headers: { Authorization: `Bearer ${user.token}` },
         });
+        console.log("res..........",response)
         const userRating = response.data.find((r) => r.user_id === user.id);
         if (userRating) {
           setRating(userRating.rating);
@@ -23,7 +24,7 @@ function RatingForm({ storeId, user, onRatingSubmitted }) {
 
   const handleSubmit = async () => {
     try {
-      await axios.post(
+      await api.post(
         '/api/ratings',
         { storeId, rating },
         { headers: { Authorization: `Bearer ${user.token}` } }
@@ -35,7 +36,7 @@ function RatingForm({ storeId, user, onRatingSubmitted }) {
   };
 
   return (
-    <div className="flex items-center">
+    <div className="">
       {[1, 2, 3, 4, 5].map((value) => (
         <button
           key={value}
@@ -49,7 +50,7 @@ function RatingForm({ storeId, user, onRatingSubmitted }) {
         onClick={handleSubmit}
         className="ml-2 bg-blue-600 text-white px-2 py-1 rounded"
       >
-        Submit
+        Update
       </button>
     </div>
   );

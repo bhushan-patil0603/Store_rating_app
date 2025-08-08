@@ -1,11 +1,12 @@
 import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import axios from 'axios';
 import StoreList from '../components/StoreList';
+import { api } from '../lib/api';
 
 function UserDashboard() {
   const { user } = useContext(AuthContext);
+  console.log(user)
   const navigate = useNavigate();
   const [newPassword, setNewPassword] = useState('');
 
@@ -16,7 +17,7 @@ function UserDashboard() {
 
   const handleUpdatePassword = async () => {
     try {
-      await axios.put(
+      await api.put(
         '/api/users/password',
         { newPassword },
         { headers: { Authorization: `Bearer ${user.token}` } }

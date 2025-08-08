@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import axios from 'axios';
+import { api } from '../lib/api';
 
 function StoreOwnerDashboard() {
   const { user } = useContext(AuthContext);
@@ -19,7 +19,7 @@ function StoreOwnerDashboard() {
 
   const fetchStores = async () => {
     try {
-      const response = await axios.get('/api/stores', {
+      const response = await api.get('/api/stores', {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       const ownerStores = response.data.filter((store) => store.owner_id === user.id);
@@ -31,7 +31,7 @@ function StoreOwnerDashboard() {
 
   const handleUpdatePassword = async () => {
     try {
-      await axios.put(
+      await api.put(
         '/api/users/password',
         { newPassword },
         { headers: { Authorization: `Bearer ${user.token}` } }

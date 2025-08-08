@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import RatingForm from './RatingForm';
+import { api } from '../lib/api';
 
 function StoreList({ user }) {
   const [stores, setStores] = useState([]);
@@ -13,7 +13,7 @@ function StoreList({ user }) {
 
   const fetchStores = async () => {
     try {
-      const response = await axios.get('/api/stores', {
+      const response = await api.get('/api/stores', {
         params: {
           name: search.name,
           address: search.address,
@@ -34,7 +34,7 @@ function StoreList({ user }) {
       order: sort.field === field && sort.order === 'asc' ? 'desc' : 'asc',
     });
   };
-
+  console.log("stores", stores)
   return (
     <div className="container mx-auto mt-8">
       <div className="mb-4 flex space-x-4">
@@ -58,21 +58,23 @@ function StoreList({ user }) {
           <tr className="bg-gray-200">
             <th onClick={() => handleSort('name')} className="p-2 cursor-pointer">Name</th>
             <th onClick={() => handleSort('address')} className="p-2 cursor-pointer">Address</th>
-            <th onClick={() => handleSort('average_rating')} className="p-2 cursor-pointer">Rating</th>
-            <th>Action</th>
+            <th onClick={() => handleSort('average_rating')} className="p-2 cursor-pointer">AVG Rating</th>
+            {user.role === 'normal' && (
+              <th>My Rating</th>
+            )}
           </tr>
         </thead>
         <tbody>
           {stores.map((store) => (
             <tr key={store.id} className="border-b">
-              <td className="p-2">{store.name}</td>
-              <td className="p-2">{store.address}</td>
-              <td className="p-2">{store.average_rating ? store.average_rating.toFixed(1) : 'N/A'}</td>
-              <td className="p-2">
-                {user.role === 'normal' && (
+              <td className="p-2 text-center">{store.name}</td>
+              <td className="p-2 text-center">{store.address}</td>
+              <td className="p-2 text-center">{store.average_rating ? parseFloat(store.average_rating).toFixed(1) : 'N/A'}</td>
+              {user.role === 'normal' && (
+                <td className="p-2 text-center">
                   <RatingForm storeId={store.id} user={user} onRatingSubmitted={fetchStores} />
-                )}
-              </td>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

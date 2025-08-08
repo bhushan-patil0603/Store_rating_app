@@ -1,12 +1,13 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import axios from 'axios';
 import StoreList from '../components/StoreList';
 import UserList from '../components/UserList';
+import { api } from '../lib/api';
 
 function AdminDashboard() {
   const { user } = useContext(AuthContext);
+  console.log("user", user)
   const navigate = useNavigate();
   const [stats, setStats] = useState({ users: 0, stores: 0, ratings: 0 });
   const [newUser, setNewUser] = useState({
@@ -16,7 +17,8 @@ function AdminDashboard() {
     address: '',
     role: 'normal',
   });
-  const [newStore, setNewStore] = useState({ name: '', email: '', address: '' });
+  const [newStore, setNewStore] = useState({ name: '', email: '', address: '', });
+  const [owners, setOwners] = useState([]);
 
   useEffect(() => {
     if (!user || user.role !== 'admin') {
@@ -25,19 +27,20 @@ function AdminDashboard() {
       fetchStats();
     }
   }, [user, navigate]);
-
   const fetchStats = async () => {
     try {
       const [usersRes, storesRes, ratingsRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/users', { headers: { Authorization: `Bearer ${user.token}` } }),
-        axios.get('http://localhost:5000/api/stores', { headers: { Authorization: `Bearer ${user.token}` } }),
-        axios.get('http://localhost:5000/api/ratings/store/0', { headers: { Authorization: `Bearer ${user.token}` } }),
+        api.get('/api/users', { headers: { Authorization: `Bearer ${user.token}` } }),
+        api.get('/api/stores', { headers: { Authorization: `Bearer ${user.token}` } }),
+        api.get('/api/ratings/store', { headers: { Authorization: `Bearer ${user.token}` } }),
       ]);
       setStats({
         users: usersRes.data.length,
         stores: storesRes.data.length,
         ratings: ratingsRes.data.length,
       });
+      console.log(",.,.,", usersRes.data)
+      setOwners(usersRes.data.filter(obj => obj.role === "store_owner"))
     } catch (error) {
       console.error('Error fetching stats:', error);
     }
@@ -45,7 +48,7 @@ function AdminDashboard() {
 
   const handleAddUser = async () => {
     try {
-      await axios.post('/api/users', newUser, {
+      await api.post('/api/users', newUser, {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       fetchStats();
@@ -57,11 +60,11 @@ function AdminDashboard() {
 
   const handleAddStore = async () => {
     try {
-      await axios.post('/api/stores', newStore, {
+      await api.post('/api/stores', newStore, {
         headers: { Authorization: `Bearer ${user.token}` },
       });
       fetchStats();
-      setNewStore({ name: '', email: '', address: '' });
+      setNewStore({ name: '', email: '', address: '', ownerId: '' });
     } catch (error) {
       console.error('Error adding store:', error);
     }
@@ -118,7 +121,7 @@ function AdminDashboard() {
           />
           <select
             value={newUser.role}
-            onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
+            onChange={(e) => setNewUser({ ...newUser, own: e.target.value })}
             className="p-2 border rounded"
           >
             <option value="normal">Normal</option>
@@ -158,6 +161,15 @@ function AdminDashboard() {
             onChange={(e) => setNewStore({ ...newStore, address: e.target.value })}
             className="p-2 border rounded"
           />
+          <select className="p-2 border rounded"
+            value={newStore.ownerId}
+            onChange={(e) => setNewStore({ ...newStore, ownerId: e.target.value })}
+          >
+            <option>Select Owner Id</option>
+            {owners.map((owner) => (
+              <option>{owner.id}</option>
+            ))}
+          </select>
           <button
             onClick={handleAddStore}
             className="bg-blue-600 text-white p-2 rounded"

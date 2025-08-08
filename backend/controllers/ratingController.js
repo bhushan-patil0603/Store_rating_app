@@ -24,4 +24,9 @@ const getStoreRatings = async (req, res) => {
   res.json(ratings);
 };
 
-module.exports = { submitRating, getStoreRatings };
+const totalRatings = async (req,res) => {
+  const ratings = await Rating.getAllData();
+  res.json(ratings)
+}
+
+module.exports = { submitRating, getStoreRatings, totalRatings };

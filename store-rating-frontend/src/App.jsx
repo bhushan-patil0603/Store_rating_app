@@ -18,8 +18,8 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/user" element={<UserDashboard />} />
-          <Route path="/store-owner" element={<StoreOwnerDashboard />} />
+          <Route path="/normal" element={<UserDashboard />} />
+          <Route path="/store_owner" element={<StoreOwnerDashboard />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

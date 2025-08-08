@@ -33,6 +33,12 @@ class Rating {
     `, [storeId]);
     return rows;
   }
+
+  static async getAllData(storeId) {
+    const [data] = await pool.query(`
+      SELECT * FROM ratings`, [storeId]);
+    return data;
+  }
 }
 
 module.exports = Rating;

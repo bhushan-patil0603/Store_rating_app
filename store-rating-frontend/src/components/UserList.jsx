@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import { api } from '../lib/api';
 
 function UserList({ user }) {
   const [users, setUsers] = useState([]);
@@ -12,7 +12,7 @@ function UserList({ user }) {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('/api/users', {
+      const response = await api.get('/api/users', {
         params: {
           name: search.name,
           email: search.email,

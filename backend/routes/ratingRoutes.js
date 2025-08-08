@@ -6,6 +6,7 @@ const { authenticate, restrictTo } = require('../middleware/authMiddleware');
 router.use(authenticate);
 
 router.post('/', restrictTo('normal'), ratingController.submitRating);
-router.get('/store/:storeId', restrictTo('store_owner'), ratingController.getStoreRatings);
+router.get('/store/:storeId', restrictTo('store_owner','normal'), ratingController.getStoreRatings);
+router.get('/store', restrictTo('admin'), ratingController.totalRatings);
 
 module.exports = router;

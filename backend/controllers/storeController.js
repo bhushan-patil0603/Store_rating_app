@@ -1,11 +1,12 @@
+const db = require('../config/db');
 const Store = require('../models/Store');
 
 const createStore = async (req, res) => {
-  const { name, email, address } = req.body;
-
+  const { name, email, address, ownerId } = req.body;
+  console.log("ooooooo",ownerId)
   // Validation
-  if (name.length < 20 || name.length > 60) {
-    return res.status(400).json({ error: 'Name must be between 20 and 60 characters' });
+  if (name.length < 5 || name.length > 60) {
+    return res.status(400).json({ error: 'Name must be between 5 and 60 characters' });
   }
   if (address.length > 400) {
     return res.status(400).json({ error: 'Address must not exceed 400 characters' });
@@ -15,7 +16,7 @@ const createStore = async (req, res) => {
   }
 
   try {
-    const storeId = await Store.create({ name, email, address, ownerId: req.user.id });
+    const storeId = await Store.create({ name, email, address, ownerId });
     res.status(201).json({ id: storeId, name, email, address });
   } catch (error) {
     res.status(400).json({ error: 'Email already exists' });
@@ -46,7 +47,7 @@ const getStores = async (req, res) => {
     query += ` ORDER BY ${sortBy} ${sortOrder || 'ASC'}`;
   }
 
-  const [stores] = await pool.query(query, params);
+  const [stores] = await db.query(query, params);
   res.json(stores);
 };
 
