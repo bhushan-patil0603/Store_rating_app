@@ -3,8 +3,6 @@ const Store = require('../models/Store');
 
 const createStore = async (req, res) => {
   const { name, email, address, ownerId } = req.body;
-  console.log("ooooooo",ownerId)
-  // Validation
   if (name.length < 5 || name.length > 60) {
     return res.status(400).json({ error: 'Name must be between 5 and 60 characters' });
   }

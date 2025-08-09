@@ -34,6 +34,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const response = await api.post('/api/auth/signup', userData);
       setUser({ ...response.data.user, token: response.data.token });
+      alert("Signup Successful");
       return true;
     } catch (error) {
       console.error('Signup error:', error);

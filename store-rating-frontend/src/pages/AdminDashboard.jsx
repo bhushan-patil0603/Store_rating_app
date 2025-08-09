@@ -7,7 +7,6 @@ import { api } from '../lib/api';
 
 function AdminDashboard() {
   const { user } = useContext(AuthContext);
-  console.log("user", user);
   const navigate = useNavigate();
   const [stats, setStats] = useState({ users: 0, stores: 0, ratings: 0 });
   const [newUser, setNewUser] = useState({
@@ -49,6 +48,7 @@ function AdminDashboard() {
       });
       fetchStats();
       setNewUser({ name: '', email: '', password: '', address: '', role: 'normal' });
+      alert("User Created Successfuly");
     } catch (error) {
       console.error('Error adding user:', error);
     }
@@ -61,65 +61,70 @@ function AdminDashboard() {
       });
       fetchStats();
       setNewStore({ name: '', email: '', address: '', ownerId: '' });
+      alert("Store Added Successfuliy");
     } catch (error) {
       console.error('Error adding store:', error);
     }
   };
 
   return (
-    <div className="container mx-auto mt-8">
-      <h1 className="text-2xl font-bold mb-4">Admin Dashboard</h1>
-      <div className="grid grid-cols-3 gap-4 mb-8">
-        <div className="bg-blue-100 p-4 rounded">
-          <h3 className="font-bold">Total Users</h3>
-          <p>{stats.users}</p>
-        </div>
-        <div className="bg-blue-100 p-4 rounded">
-          <h3 className="font-bold">Total Stores</h3>
-          <p>{stats.stores}</p>
-        </div>
-        <div className="bg-blue-100 p-4 rounded">
-          <h3 className="font-bold">Total Ratings</h3>
-          <p>{stats.ratings}</p>
-        </div>
+    <div className="container mx-auto px-4 py-8">
+      {/* Dashboard Header */}
+      <h1 className="text-3xl font-bold mb-8 text-blue-700">Admin Dashboard</h1>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        {[
+          { label: "Total Users", value: stats.users },
+          { label: "Total Stores", value: stats.stores },
+          { label: "Total Ratings", value: stats.ratings },
+        ].map((stat, idx) => (
+          <div
+            key={idx}
+            className="bg-blue-50 border border-blue-200 shadow-sm p-6 rounded-xl text-center"
+          >
+            <h3 className="font-semibold text-lg text-blue-600">{stat.label}</h3>
+            <p className="text-2xl font-bold text-blue-800 mt-2">{stat.value}</p>
+          </div>
+        ))}
       </div>
 
       {/* Add New User */}
-      <div className="mb-8">
-        <h2 className="text-xl font-bold mb-2">Add New User</h2>
-        <div className="flex space-x-4">
+      <div className="mb-12">
+        <h2 className="text-2xl font-semibold text-blue-700 mb-4">Add New User</h2>
+        <div className="flex flex-col md:flex-row gap-4">
           <input
             type="text"
             placeholder="Name"
             value={newUser.name}
             onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 flex-1"
           />
           <input
             type="email"
             placeholder="Email"
             value={newUser.email}
             onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 flex-1"
           />
           <input
             type="password"
             placeholder="Password"
             value={newUser.password}
             onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 flex-1"
           />
           <input
             type="text"
             placeholder="Address"
             value={newUser.address}
             onChange={(e) => setNewUser({ ...newUser, address: e.target.value })}
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 flex-1"
           />
           <select
             value={newUser.role}
             onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
           >
             <option value="normal">Normal</option>
             <option value="admin">Admin</option>
@@ -127,7 +132,7 @@ function AdminDashboard() {
           </select>
           <button
             onClick={handleAddUser}
-            className="bg-blue-600 text-white p-2 rounded"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors"
           >
             Add User
           </button>
@@ -135,32 +140,32 @@ function AdminDashboard() {
       </div>
 
       {/* Add New Store */}
-      <div className="mb-8">
-        <h2 className="text-xl font-bold mb-2">Add New Store</h2>
-        <div className="flex space-x-4">
+      <div className="mb-12">
+        <h2 className="text-2xl font-semibold text-blue-700 mb-4">Add New Store</h2>
+        <div className="flex flex-col md:flex-row gap-4">
           <input
             type="text"
             placeholder="Name"
             value={newStore.name}
             onChange={(e) => setNewStore({ ...newStore, name: e.target.value })}
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 flex-1"
           />
           <input
             type="email"
             placeholder="Email"
             value={newStore.email}
             onChange={(e) => setNewStore({ ...newStore, email: e.target.value })}
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 flex-1"
           />
           <input
             type="text"
             placeholder="Address"
             value={newStore.address}
             onChange={(e) => setNewStore({ ...newStore, address: e.target.value })}
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 flex-1"
           />
           <select
-            className="p-2 border rounded"
+            className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
             value={newStore.ownerId}
             onChange={(e) => setNewStore({ ...newStore, ownerId: e.target.value })}
           >
@@ -171,18 +176,24 @@ function AdminDashboard() {
           </select>
           <button
             onClick={handleAddStore}
-            className="bg-blue-600 text-white p-2 rounded"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors"
           >
             Add Store
           </button>
         </div>
       </div>
 
-      <h2 className="text-xl font-bold mb-2">Stores</h2>
-      <StoreList />
+      {/* Store List */}
+      <h2 className="text-2xl font-semibold text-blue-700 mb-4">Stores</h2>
+      <div className="bg-white shadow rounded-lg p-4 mb-8">
+        <StoreList />
+      </div>
 
-      <h2 className="text-xl font-bold mb-2 mt-8">Users</h2>
-      <UserList />
+      {/* User List */}
+      <h2 className="text-2xl font-semibold text-blue-700 mb-4">Users</h2>
+      <div className="bg-white shadow rounded-lg p-4">
+        <UserList />
+      </div>
     </div>
   );
 }

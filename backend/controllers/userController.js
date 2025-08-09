@@ -4,7 +4,6 @@ const User = require('../models/User');
 const createUser = async (req, res) => {
   const { name, email, password, address, role } = req.body;
 
-  // Validation
   if (name.length < 5 || name.length > 60) {
     return res.status(400).json({ error: 'Name must be between 5 and 60 characters' });
   }
@@ -28,12 +27,6 @@ const createUser = async (req, res) => {
 
 const getUsers = async (req, res) => {
   const { name, email, address, role, sortBy, sortOrder } = req.query;
-  console.log("1",name)
-  console.log("1",email)
-  console.log("1",address)
-  console.log("1",role)
-  console.log("1",sortBy)
-  console.log("1",sortOrder)
   let query = 'SELECT id, name, email, address, role FROM users WHERE 1=1';
   const params = [];
 
@@ -45,10 +38,10 @@ const getUsers = async (req, res) => {
     query += ' AND email LIKE ?';
     params.push(`%${email}%`);
   }
-  // if (address) {
-  //   query += ' AND address LIKE ?';
-  //   params.push(`%${address}%`);
-  // }
+  if (address) {
+    query += ' AND address LIKE ?';
+    params.push(`%${address}%`);
+  }
   if (role) {
     query += ' AND role = ?';
     params.push(role);
@@ -57,8 +50,6 @@ const getUsers = async (req, res) => {
   if (sortBy) {
     query += ` ORDER BY ${sortBy} ${sortOrder || 'ASC'}`;
   }
-  console.log(query)
-  console.log(params)
   const [users] = await db.query(query, params);
   res.json(users);
 };

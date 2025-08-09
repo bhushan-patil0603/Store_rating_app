@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { api } from '../lib/api';
+import { useState, useEffect } from "react";
+import { api } from "../lib/api";
 
 function RatingForm({ storeId, user, onRatingSubmitted }) {
   const [rating, setRating] = useState(0);
@@ -10,13 +10,12 @@ function RatingForm({ storeId, user, onRatingSubmitted }) {
         const response = await api.get(`/api/ratings/store/${storeId}`, {
           headers: { Authorization: `Bearer ${user.token}` },
         });
-        console.log("res..........",response)
         const userRating = response.data.find((r) => r.user_id === user.id);
         if (userRating) {
           setRating(userRating.rating);
         }
       } catch (error) {
-        console.error('Error fetching rating:', error);
+        console.error("Error fetching rating:", error);
       }
     };
     fetchUserRating();
@@ -25,30 +24,34 @@ function RatingForm({ storeId, user, onRatingSubmitted }) {
   const handleSubmit = async () => {
     try {
       await api.post(
-        '/api/ratings',
+        "/api/ratings",
         { storeId, rating },
         { headers: { Authorization: `Bearer ${user.token}` } }
       );
       onRatingSubmitted();
+      alert("Rating Submitted Successfully");
     } catch (error) {
-      console.error('Error submitting rating:', error);
+      console.error("Error submitting rating:", error);
     }
   };
 
   return (
-    <div className="">
+    <div className="flex items-center">
       {[1, 2, 3, 4, 5].map((value) => (
         <button
           key={value}
           onClick={() => setRating(value)}
-          className={`p-1 ${rating >= value ? 'text-yellow-400' : 'text-gray-400'}`}
+          className={`text-lg sm:text-xl transition-colors ${
+            rating >= value ? "text-yellow-400" : "text-slate-300 hover:text-yellow-300"
+          }`}
+          aria-label={`Rate ${value} star${value > 1 ? "s" : ""}`}
         >
           ★
         </button>
       ))}
       <button
         onClick={handleSubmit}
-        className="ml-2 bg-blue-600 text-white px-2 py-1 rounded"
+        className="ml-3 px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-md text-sm font-medium transition"
       >
         Update
       </button>
