@@ -1,5 +1,4 @@
 import { useContext, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import StoreList from '../components/StoreList';
 import { api } from '../lib/api';
@@ -7,13 +6,7 @@ import { api } from '../lib/api';
 function UserDashboard() {
   const { user } = useContext(AuthContext);
   console.log(user)
-  const navigate = useNavigate();
   const [newPassword, setNewPassword] = useState('');
-
-  if (!user || user.role !== 'normal') {
-    navigate('/login');
-    return null;
-  }
 
   const handleUpdatePassword = async () => {
     try {
@@ -50,7 +43,7 @@ function UserDashboard() {
           </button>
         </div>
       </div>
-      <StoreList user={user} />
+      <StoreList />
     </div>
   );
 }

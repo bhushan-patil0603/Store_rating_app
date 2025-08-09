@@ -10,7 +10,7 @@ const login = async (req, res) => {
     return res.status(401).json({ error: 'Invalid credentials' });
   }
 
-  const token = jwt.sign({ userId: user.id, role: user.role }, process.env.JWT_SECRET, {
+  const token = jwt.sign({ id: user.id, role: user.role, name:user.name }, process.env.JWT_SECRET, {
     expiresIn: '1d',
   });
   
@@ -35,11 +35,11 @@ const signup = async (req, res) => {
   }
 
   try {
-    const userId = await User.create({ name, email, password, address, role });
-    const token = jwt.sign({ userId, role }, process.env.JWT_SECRET, {
+    const id = await User.create({ name, email, password, address, role });
+    const token = jwt.sign({ id, role, name }, process.env.JWT_SECRET, {
       expiresIn: '1d',
     });
-    res.status(201).json({ token, user: { id: userId, name, email, role } });
+    res.status(201).json({ token, user: { id: id, name, email, role } });
   } catch (error) {
     res.status(400).json({ error: 'Email already exists' });
   }

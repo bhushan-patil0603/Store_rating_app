@@ -1,25 +1,25 @@
 const pool = require('../config/db');
 
 class Rating {
-  static async create({ userId, storeId, rating }) {
+  static async create({ id, storeId, rating }) {
     const [result] = await pool.query(
       'INSERT INTO ratings (user_id, store_id, rating) VALUES (?, ?, ?)',
-      [userId, storeId, rating]
+      [id, storeId, rating]
     );
     return result.insertId;
   }
 
-  static async update({ userId, storeId, rating }) {
+  static async update({ id, storeId, rating }) {
     await pool.query(
       'UPDATE ratings SET rating = ? WHERE user_id = ? AND store_id = ?',
-      [rating, userId, storeId]
+      [rating, id, storeId]
     );
   }
 
-  static async findByUserAndStore(userId, storeId) {
+  static async findByUserAndStore(id, storeId) {
     const [rows] = await pool.query(
       'SELECT * FROM ratings WHERE user_id = ? AND store_id = ?',
-      [userId, storeId]
+      [id, storeId]
     );
     return rows[0];
   }

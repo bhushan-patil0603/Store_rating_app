@@ -1,21 +1,15 @@
 import { useContext, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { api } from '../lib/api';
 
 function StoreOwnerDashboard() {
   const { user } = useContext(AuthContext);
-  const navigate = useNavigate();
   const [stores, setStores] = useState([]);
   const [newPassword, setNewPassword] = useState('');
 
   useEffect(() => {
-    if (!user || user.role !== 'store_owner') {
-      navigate('/login');
-    } else {
-      fetchStores();
-    }
-  }, [user, navigate]);
+    fetchStores();
+  }, [user]);
 
   const fetchStores = async () => {
     try {
@@ -69,7 +63,7 @@ function StoreOwnerDashboard() {
         <div key={store.id} className="mb-4 p-4 border rounded">
           <h3 className="font-bold">{store.name}</h3>
           <p>Address: {store.address}</p>
-          <p>Average Rating: {store.average_rating ? store.average_rating.toFixed(1) : 'N/A'}</p>
+          <p>Average Rating: {store.average_rating ? parseFloat(store.average_rating).toFixed(1) : 'N/A'}</p>
         </div>
       ))}
     </div>

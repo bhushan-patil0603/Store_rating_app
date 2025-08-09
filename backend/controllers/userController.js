@@ -19,8 +19,8 @@ const createUser = async (req, res) => {
   }
 
   try {
-    const userId = await User.create({ name, email, password, address, role });
-    res.status(201).json({ id: userId, name, email, role });
+    const id = await User.create({ name, email, password, address, role });
+    res.status(201).json({ id: id, name, email, role });
   } catch (error) {
     res.status(400).json({ error: 'Email already exists' });
   }

@@ -6,6 +6,7 @@ export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -13,12 +14,12 @@ export const AuthProvider = ({ children }) => {
       const decoded = jwtDecode(token);
       setUser({ ...decoded, token });
     }
+    setLoading(false)
   }, []);
 
   const login = async (email, password) => {
     try {
       const response = await api.post('/api/auth/login', { email, password });
-      console.log("res...",response.data.user.role)
       localStorage.setItem('role', response.data.user.role);
       localStorage.setItem('token', response.data.token);
       setUser({ ...response.data.user, token: response.data.token });
@@ -44,9 +45,9 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('token');
     setUser(null);
   };
-
+  
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout }}>
+    <AuthContext.Provider value={{ loading, user, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
   );

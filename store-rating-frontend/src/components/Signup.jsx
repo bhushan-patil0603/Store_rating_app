@@ -35,7 +35,9 @@ function Signup() {
       <div className="space-y-4">
         <select
           name="role"
-          onChange={handleChange} >
+          onChange={handleChange}
+          className="w-full p-2 border rounded"
+        >
           <option value="">Select Role</option>
           <option value="admin">admin</option>
           <option value="normal">user</option>

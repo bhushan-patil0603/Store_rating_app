@@ -10,11 +10,11 @@ const submitRating = async (req, res) => {
 
   const existingRating = await Rating.findByUserAndStore(req.user.id, storeId);
   if (existingRating) {
-    await Rating.update({ userId: req.user.id, storeId, rating });
+    await Rating.update({ id: req.user.id, storeId, rating });
     return res.json({ message: 'Rating updated successfully' });
   }
 
-  await Rating.create({ userId: req.user.id, storeId, rating });
+  await Rating.create({ id: req.user.id, storeId, rating });
   res.status(201).json({ message: 'Rating submitted successfully' });
 };
 

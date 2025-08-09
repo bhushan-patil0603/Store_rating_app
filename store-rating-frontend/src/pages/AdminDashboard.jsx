@@ -7,7 +7,7 @@ import { api } from '../lib/api';
 
 function AdminDashboard() {
   const { user } = useContext(AuthContext);
-  console.log("user", user)
+  console.log("user", user);
   const navigate = useNavigate();
   const [stats, setStats] = useState({ users: 0, stores: 0, ratings: 0 });
   const [newUser, setNewUser] = useState({
@@ -17,30 +17,26 @@ function AdminDashboard() {
     address: '',
     role: 'normal',
   });
-  const [newStore, setNewStore] = useState({ name: '', email: '', address: '', });
+  const [newStore, setNewStore] = useState({ name: '', email: '', address: '', ownerId: '' });
   const [owners, setOwners] = useState([]);
 
   useEffect(() => {
-    if (!user || user.role !== 'admin') {
-      navigate('/login');
-    } else {
-      fetchStats();
-    }
-  }, [user, navigate]);
+    fetchStats();
+  }, [user]);
+
   const fetchStats = async () => {
     try {
       const [usersRes, storesRes, ratingsRes] = await Promise.all([
-        api.get('/api/users', { headers: { Authorization: `Bearer ${user.token}` } }),
-        api.get('/api/stores', { headers: { Authorization: `Bearer ${user.token}` } }),
-        api.get('/api/ratings/store', { headers: { Authorization: `Bearer ${user.token}` } }),
+        api.get('/api/users', { headers: { Authorization: `Bearer ${user?.token}` } }),
+        api.get('/api/stores', { headers: { Authorization: `Bearer ${user?.token}` } }),
+        api.get('/api/ratings/store', { headers: { Authorization: `Bearer ${user?.token}` } }),
       ]);
       setStats({
         users: usersRes.data.length,
         stores: storesRes.data.length,
         ratings: ratingsRes.data.length,
       });
-      console.log(",.,.,", usersRes.data)
-      setOwners(usersRes.data.filter(obj => obj.role === "store_owner"))
+      setOwners(usersRes.data.filter(obj => obj.role === "store_owner"));
     } catch (error) {
       console.error('Error fetching stats:', error);
     }
@@ -49,7 +45,7 @@ function AdminDashboard() {
   const handleAddUser = async () => {
     try {
       await api.post('/api/users', newUser, {
-        headers: { Authorization: `Bearer ${user.token}` },
+        headers: { Authorization: `Bearer ${user?.token}` },
       });
       fetchStats();
       setNewUser({ name: '', email: '', password: '', address: '', role: 'normal' });
@@ -61,7 +57,7 @@ function AdminDashboard() {
   const handleAddStore = async () => {
     try {
       await api.post('/api/stores', newStore, {
-        headers: { Authorization: `Bearer ${user.token}` },
+        headers: { Authorization: `Bearer ${user?.token}` },
       });
       fetchStats();
       setNewStore({ name: '', email: '', address: '', ownerId: '' });
@@ -88,6 +84,7 @@ function AdminDashboard() {
         </div>
       </div>
 
+      {/* Add New User */}
       <div className="mb-8">
         <h2 className="text-xl font-bold mb-2">Add New User</h2>
         <div className="flex space-x-4">
@@ -121,7 +118,7 @@ function AdminDashboard() {
           />
           <select
             value={newUser.role}
-            onChange={(e) => setNewUser({ ...newUser, own: e.target.value })}
+            onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
             className="p-2 border rounded"
           >
             <option value="normal">Normal</option>
@@ -137,6 +134,7 @@ function AdminDashboard() {
         </div>
       </div>
 
+      {/* Add New Store */}
       <div className="mb-8">
         <h2 className="text-xl font-bold mb-2">Add New Store</h2>
         <div className="flex space-x-4">
@@ -161,13 +159,14 @@ function AdminDashboard() {
             onChange={(e) => setNewStore({ ...newStore, address: e.target.value })}
             className="p-2 border rounded"
           />
-          <select className="p-2 border rounded"
+          <select
+            className="p-2 border rounded"
             value={newStore.ownerId}
             onChange={(e) => setNewStore({ ...newStore, ownerId: e.target.value })}
           >
-            <option>Select Owner Id</option>
+            <option value="">Select Owner Id</option>
             {owners.map((owner) => (
-              <option>{owner.id}</option>
+              <option key={owner.id} value={owner.id}>{owner.id}</option>
             ))}
           </select>
           <button
@@ -180,10 +179,10 @@ function AdminDashboard() {
       </div>
 
       <h2 className="text-xl font-bold mb-2">Stores</h2>
-      <StoreList user={user} />
+      <StoreList />
 
       <h2 className="text-xl font-bold mb-2 mt-8">Users</h2>
-      <UserList user={user} />
+      <UserList />
     </div>
   );
 }

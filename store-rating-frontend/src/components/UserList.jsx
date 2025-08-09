@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { api } from '../lib/api';
+import { AuthContext } from '../context/AuthContext';
 
-function UserList({ user }) {
+function UserList() {
+  const { user } = useContext(AuthContext);
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState({ name: '', email: '', address: '', role: '' });
   const [sort, setSort] = useState({ field: 'name', order: 'asc' });

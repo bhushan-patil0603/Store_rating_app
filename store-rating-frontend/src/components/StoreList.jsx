@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import RatingForm from './RatingForm';
 import { api } from '../lib/api';
+import { AuthContext } from '../context/AuthContext';
 
-function StoreList({ user }) {
+function StoreList() {
+  const { user } = useContext(AuthContext);
   const [stores, setStores] = useState([]);
   const [search, setSearch] = useState({ name: '', address: '' });
   const [sort, setSort] = useState({ field: 'name', order: 'asc' });
